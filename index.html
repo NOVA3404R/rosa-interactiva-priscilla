@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosa para Priscilla 🌹</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle, #ffe6f0, #ff99c8);
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .rose-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    cursor: pointer;
+    margin-bottom: 30px;
+  }
+
+  .petal {
+    position: absolute;
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(to top, #ff4da6, #ff1a75);
+    border-radius: 50% 50% 50% 50%;
+    transform-origin: bottom center;
+    opacity: 0;
+    transition: transform 1s ease, opacity 1s ease;
+  }
+
+  .message {
+    color: #900048;
+    font-size: 18px;
+    margin: 10px 0;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>🌹 Rosa Interactiva para Priscilla 🌹</h1>
+<p>Haz clic en la rosa para ver tu mensaje 💖</p>
+
+<div class="rose-container" id="rose">
+  <div class="petal" style="transform: rotate(0deg) translateY(0px)"></div>
+  <div class="petal" style="transform: rotate(45deg) translateY(0px)"></div>
+  <div class="petal" style="transform: rotate(90deg) translateY(0px)"></div>
+  <div class="petal" style="transform: rotate(135deg) translateY(0px)"></div>
+  <div class="petal" style="transform: rotate(180deg) translateY(0px)"></div>
+  <div class="petal" style="transform: rotate(225deg) translateY(0px)"></div>
+  <div class="petal" style="transform: rotate(270deg) translateY(0px)"></div>
+  <div class="petal" style="transform: rotate(315deg) translateY(0px)"></div>
+</div>
+
+<div id="messages">
+  <p class="message">Priscilla, te elijo a ti antes que cualquier sueño material 💖</p>
+  <p class="message">Quiero que estés en mi vida siempre, como mi compañera de sueños 🌹</p>
+  <p class="message">Nuestras diferencias nos hacen más fuertes y compatibles ❤️</p>
+  <p class="message">Juntos aprendemos y crecemos como un equipo 💑</p>
+  <p class="message">La bb que soñamos llegará y nuestro futuro será hermoso 👶💞</p>
+  <p class="message">Quiero que seas mi esposa y vivamos nuestra historia de amor 🌟💍</p>
+  <p class="message">Y sobre todo… TE AMO con todo mi corazón 💖🌹</p>
+</div>
+
+<audio id="bloomSound" src="https://www.soundjay.com/nature/sounds/bird-1.mp3"></audio>
+
+<script>
+  const petals = document.querySelectorAll('.petal');
+  const messages = document.querySelectorAll('.message');
+  const bloomSound = document.getElementById('bloomSound');
+
+  let step = 0; // Controla qué pétalo y mensaje mostrar
+
+  document.getElementById('rose').addEventListener('click', () => {
+    if (step < petals.length && step < messages.length) {
+      // Florecer un pétalo
+      const petal = petals[step];
+      const angle = step * 45;
+      petal.style.opacity = 1;
+      petal.style.transform = `rotate(${angle}deg) translateY(-80px)`;
+
+      // Mostrar el mensaje correspondiente
+      messages[step].style.opacity = 1;
+
+      // Sonido y vibración
+      bloomSound.currentTime = 0;
+      bloomSound.play();
+      if (navigator.vibrate) navigator.vibrate([100,50,100]);
+
+      step++;
+    }
+  });
+</script>
+
+</body>
+</html>
